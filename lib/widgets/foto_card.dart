@@ -2,71 +2,37 @@
 import 'package:flutter/material.dart';
 import '../models/foto_dokumentasi.dart';
 
-/// Kartu satu foto pada galeri dokumentasi.
 class FotoCard extends StatelessWidget {
-  const FotoCard({
-    super.key,
-    required this.foto,
-    required this.onTap,
-    this.onLongPress,
-    this.terpilih = false,
-  });
-
   final FotoDokumentasi foto;
-  final VoidCallback onTap;
-  final VoidCallback? onLongPress;
-  final bool terpilih;
+  final VoidCallback? onTap;
+
+  const FotoCard({super.key, required this.foto, this.onTap});
 
   @override
   Widget build(BuildContext context) {
     return Card(
       clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: terpilih
-            ? BorderSide(color: Theme.of(context).colorScheme.primary, width: 3)
-            : BorderSide.none,
-      ),
       child: InkWell(
         onTap: onTap,
-        onLongPress: onLongPress,
-        child: Stack(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(
-                  child: Image.file(
-                    File(foto.pathFoto),
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) {
-                      return const Center(
-                        child: Icon(Icons.broken_image, size: 40),
-                      );
-                    },
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(8),
-                  child: Text(
-                    foto.judul,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                ),
-              ],
-            ),
-            if (terpilih)
-              Positioned(
-                top: 8,
-                right: 8,
-                child: CircleAvatar(
-                  radius: 12,
-                  backgroundColor: Theme.of(context).colorScheme.primary,
-                  child: const Icon(Icons.check, size: 16, color: Colors.white),
-                ),
+            Expanded(
+              child: Image.file(
+                File(foto.pathTampil),
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) =>
+                    const Center(child: Icon(Icons.broken_image, size: 40)),
               ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(8),
+              child: Text(
+                foto.judul,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
           ],
         ),
       ),
