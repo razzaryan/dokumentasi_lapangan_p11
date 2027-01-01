@@ -1,8 +1,11 @@
-﻿import 'dart:io';
+﻿import 'dart:convert';
+import 'dart:io';
 import 'package:path_provider/path_provider.dart';
+import '../models/foto_dokumentasi.dart';
 
 class PenyimpananService {
   static const String namaFolder = 'dokumentasi_lapangan';
+  static const String namaCatatan = 'catatan_dokumentasi.json';
   static const List<String> ekstensiFoto = ['.jpg', '.jpeg', '.png'];
 
   /// Direktori permanen khusus aplikasi untuk foto dokumentasi.
@@ -71,5 +74,34 @@ class PenyimpananService {
     }
     final berkas = File(path);
     if (await berkas.exists()) await berkas.delete();
+  }
+
+  Future<File> _berkasCatatan() async {
+    final dir = await direktoriPermanen();
+    return File('${dir.path}/$namaCatatan');
+  }
+
+  /// Menulis metadata seluruh foto ke catatan JSON pendamping.
+  Future<void> simpanCatatanJson(List<FotoDokumentasi> daftar) async {
+    final berkas = await _berkasCatatan();
+    final isi = jsonEncode(daftar.map((f) => f.toJson()).toList());
+    await berkas.writeAsString(isi, flush: true);
+  }
+
+  /// Membaca metadata foto dari catatan JSON.
+  /// Mengembalikan daftar kosong bila catatan belum ada atau rusak.
+  Future<List<FotoDokumentasi>> bacaCatatanJson() async {
+    final berkas = await _berkasCatatan();
+    if (!await berkas.exists()) return [];
+    try {
+      final isi = await berkas.readAsString();
+      if (isi.trim().isEmpty) return [];
+      final data = jsonDecode(isi) as List<dynamic>;
+      return data
+          .map((e) => FotoDokumentasi.fromJson(e as Map<String, dynamic>))
+          .toList();
+    } on FormatException {
+      return [];
+    }
   }
 }
