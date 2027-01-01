@@ -1,7 +1,6 @@
 ﻿import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../models/foto_dokumentasi.dart';
 import '../providers/dokumentasi_provider.dart';
 import '../utils/izin_perangkat.dart';
 
@@ -89,6 +88,7 @@ class _KameraPreviewScreenState extends State<KameraPreviewScreen> {
       final XFile hasil = await controller.takePicture();
       if (!mounted) return;
       await context.read<DokumentasiProvider>().tambahFotoDariCache(hasil.path);
+      if (!mounted) return;
       Navigator.of(context).pop();
     } catch (e) {
       if (!mounted) return;
@@ -152,5 +152,6 @@ class _KameraPreviewScreenState extends State<KameraPreviewScreen> {
     return Center(child: CameraPreview(_controller!));
   }
 }
+
 
 
