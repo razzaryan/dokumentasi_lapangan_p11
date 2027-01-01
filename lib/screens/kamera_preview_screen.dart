@@ -88,9 +88,7 @@ class _KameraPreviewScreenState extends State<KameraPreviewScreen> {
     try {
       final XFile hasil = await controller.takePicture();
       if (!mounted) return;
-      context.read<DokumentasiProvider>().tambahFotoDariCache(
-            FotoDokumentasi.dariPath(hasil.path),
-          );
+      await context.read<DokumentasiProvider>().tambahFotoDariCache(hasil.path);
       Navigator.of(context).pop();
     } catch (e) {
       if (!mounted) return;
@@ -154,4 +152,5 @@ class _KameraPreviewScreenState extends State<KameraPreviewScreen> {
     return Center(child: CameraPreview(_controller!));
   }
 }
+
 
